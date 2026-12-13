@@ -119,8 +119,8 @@ bool storm_prepare(void) {
         if (!shader_program_ready(layers[i])) { return false; }
         if (!pipelines[i].id) {
             pipelines[i] = nt_gfx_make_pipeline(&(nt_pipeline_desc_t){
-                .program=nt_material_get_info(layers[i])->program, .depth_test=i==1 || i==2, .depth_write=i==1,
-                .depth_func=NT_DEPTH_LESS, .blend={.enabled=i==2, .src_rgb=NT_BLEND_ONE,
+                .program=nt_material_get_info(layers[i])->program, .depth_test=i<=2, .depth_write=i==1,
+                .depth_func=i==0 ? NT_DEPTH_LEQUAL : NT_DEPTH_LESS, .blend={.enabled=i==2, .src_rgb=NT_BLEND_ONE,
                 .dst_rgb=NT_BLEND_ONE_MINUS_SRC_ALPHA, .src_alpha=NT_BLEND_ONE, .dst_alpha=NT_BLEND_ONE_MINUS_SRC_ALPHA}});
         }
     }
@@ -164,9 +164,12 @@ void storm_draw(const World *w) {
     nt_gfx_set_viewport(0,0,width,height);
     nt_gfx_bind_uniform_block(NT_GFX_SLOT_GLOBALS, block, sizeof(block));
     static const char *const names[] = {"Atmosphere", "Ocean", "Spindrift"};
-    for(int i=0;i<4;++i) {
+    // At far depth the sky shades only uncovered pixels. Spray blends over it.
+    static const int order[]={1,0,2,3};
+    for(int pass=0;pass<4;++pass) {
+        int i=order[pass];
         if(i==1 && end==0) {voyage_models(w,true);}
-        if(i==2) {voyage_models(w,false);}
+        if(i==0) {voyage_models(w,false);}
         if(i==3) {
             nt_gfx_end_pass();
             nt_gfx_begin_pass(&(nt_pass_desc_t){.target=targets[BRIGHT]});

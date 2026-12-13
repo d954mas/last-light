@@ -27,6 +27,7 @@ void main(){
         p=cell+jitter-eye.xy;
         side=dot(p,vec2(cs,-sn));
         z=dot(p,vec2(sn,cs));
+        if(z<1.5 || abs(side)>z+2.) { gl_Position=vec4(2.,2.,2.,1.); return; }
         int i=gl_VertexID%6;
         plume=vec2(i==1||i==3||i==4?1.:0.,i==2||i==4||i==5?1.:0.);
     }
@@ -50,20 +51,26 @@ void main(){
     peak+=.046*chop;
     float grouping=sin(site.x*.048+site.y*.061+bend.y*.27)+.72*sin(dot(site,vec2(-.073,.057))+view.x*.23);
     peak*=mix(1.,.72+.29*grouping,smoothstep(28.,91.,length(p)));
-    vec2 delta=p-animal.xz;
-    vec2 axis=vec2(cos(animal.w),-sin(animal.w));
-    vec2 body=vec2(dot(delta,axis),dot(delta,vec2(-axis.y,axis.x)));
-    float reach=length(body/vec2(14.,3.8));
-    float bow=boat.z*exp(-abs(reach-1.)*3.);
+    float bow=0.;
+    if(boat.z!=0.){
+        vec2 delta=p-animal.xz;
+        vec2 axis=vec2(cos(animal.w),-sin(animal.w));
+        vec2 body=vec2(dot(delta,axis),dot(delta,vec2(-axis.y,axis.x)));
+        float reach=length(body/vec2(14.,3.8));
+        bow=boat.z*exp(-abs(reach-1.)*3.);
+    }
     float range=length(p-vec2(0,405));
     float scale=mix(.055,1.,smoothstep(36.,78.,range+ending.y*1.8));
-    float wall=exp(-abs(range-19.-ending.y*.96+bend.x*.46+1.3*sin(.48*site.y+view.x))*.2)*smoothstep(3.,6.,ending.x)*(1.-smoothstep(12.,15.,ending.x));
-    wall*=smoothstep(-1.12,.63,grouping+.45*sin(site.x*.24-site.y*.18));
+    float wall=0.;
+    if(ending.x>3. && ending.x<15.){
+        wall=exp(-abs(range-19.-ending.y*.96+bend.x*.46+1.3*sin(.48*site.y+view.x))*.2)*smoothstep(3.,6.,ending.x)*(1.-smoothstep(12.,15.,ending.x));
+        wall*=smoothstep(-1.12,.63,grouping+.45*sin(site.x*.24-site.y*.18));
+    }
     pos.y=(pos.y+eye.w)*scale-eye.w+bow*.67+wall*2.4;
     peak=peak*scale+bow*.6+wall*1.25;
     normal.xz*=scale;
     if(mode.x>0.) {
-        if(peak<.21 || z<1.5 || abs(side)>z+2.) { gl_Position=vec4(2.,2.,2.,1.); return; }
+        if(peak<.21) { gl_Position=vec4(2.,2.,2.,1.); return; }
         side+=(plume.x-.5)*2.3+plume.y*.62*cs;
         pos.y+=plume.y*(.32+peak*.56)-.08;
     }
