@@ -2,16 +2,65 @@
 
 Интерактивный этюд шторма на Neotolis Engine для WebGL 2. Камера стоит у штурвала. Борт, вода и горизонт двигаются с разной амплитудой. Вращающийся луч дает ориентир, когда волна закрывает остров.
 
-## Запуск
+## Как собрать игру
 
-Из каталога games/private/last-light в подготовленном окружении Studio выполните по очереди следующие команды.
+Для сборки нужен публичный репозиторий [AI Studio](https://github.com/d954mas/game-67-idle). Из него берутся общие модули, CLI и подмодуль [Neotolis Engine](https://github.com/d954mas/neotolis-engine). Запускать редактор или подключать ИИ не требуется. Модели, текстуры и звук уже подготовлены. Blender не нужен.
 
-```powershell
-node tools/build_web.mjs --preset wasm-debug
-node ../../../ai_studio/game_tools/serve_web.mjs --preset wasm-debug --port 8147
+Готовая веб-сборка работает без Studio. Достаточно раздать файлы из каталога сборки по HTTP и открыть страницу в браузере с WebGL 2. Запуск через `file://` не поддерживается.
+
+### 1. Подготовьте окружение
+
+Понадобятся Git, Node.js 24, Python 3.12 с поддержкой venv, CMake от 3.25, Ninja и Clang. В Windows установите также Visual Studio Build Tools с компонентами C++ и Windows SDK. Работайте из Developer PowerShell и используйте путь без пробелов. На Ubuntu установите системные зависимости.
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git cmake ninja-build clang python3.12-venv libwayland-bin libwayland-dev wayland-protocols libxkbcommon-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
 ```
 
-Откройте [локальную демку](http://127.0.0.1:8147/). Запуск через file:// не поддерживается. Для быстрой итерации есть флаг `--preview`. Для проверок используйте обычную сборку и `node tools/game.mjs test`.
+### 2. Клонируйте Studio и игру
+
+Начните в пустом рабочем каталоге. В примере закреплена версия Studio с подмодулем движка из `dependencies.json`.
+
+```sh
+git clone https://github.com/d954mas/game-67-idle.git studio
+cd studio
+git checkout 4ea4956276c3d778f343b1c687a481be4ab3e2c2
+git submodule update --init --recursive
+git clone https://github.com/d954mas/last-light.git games/last-light
+git clone --depth 1 --branch 7.0.0 https://github.com/emscripten-core/emsdk.git .toolchains/emsdk
+```
+
+В Windows из корня Studio выполните команды в PowerShell.
+
+```powershell
+node ai_studio/dev_environment/python_setup.mjs --base-python (py -3.12 -c "import sys; print(sys.executable)")
+.\.toolchains\emsdk\emsdk.bat install 7.0.0
+.\.toolchains\emsdk\emsdk.bat activate 7.0.0
+$env:NT_EMSDK = (Resolve-Path .toolchains/emsdk).Path
+```
+
+В Ubuntu из корня Studio выполните команды в Bash.
+
+```bash
+node ai_studio/dev_environment/python_setup.mjs --base-python "$(command -v python3.12)"
+./.toolchains/emsdk/emsdk install 7.0.0
+./.toolchains/emsdk/emsdk activate 7.0.0
+export NT_EMSDK="$PWD/.toolchains/emsdk"
+```
+
+### 3. Соберите и запустите
+
+В том же терминале выполните следующие команды.
+
+```sh
+cd games/last-light
+node tools/build_web.mjs --preset wasm-debug
+node ../../ai_studio/game_tools/serve_web.mjs --preset wasm-debug --port 8147
+```
+
+Откройте [игру на локальном сервере](http://127.0.0.1:8147/). При первом запуске сборка компилирует упаковщик и сжимает текстуры. В следующих сборках используется кеш.
+
+Для быстрой проверки из каталога игры выполните `node tools/game.mjs test`. Полная проверка и сборка архива для itch.io запускаются командой `node tools/game.mjs verify --target itch`. Обе платформы проверяет [GitHub Actions](https://github.com/d954mas/last-light/actions).
 
 ## Управление
 

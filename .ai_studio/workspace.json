@@ -1,7 +1,7 @@
 {
   "schema": "ai_studio.game.workspace.v1",
   "gameId": "last-light",
-  "visibility": "private",
+  "visibility": "public",
   "stores": {
     "taskboard": ".ai_studio/taskboard/items",
     "canvas": ".ai_studio/canvas/projects",

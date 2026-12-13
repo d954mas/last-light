@@ -142,5 +142,7 @@ void main(){
     depth=depth*cos(tilt)+v.y*sin(tilt);
     q=mat2(cos(roll),sin(roll),-sin(roll),cos(roll))*q;
     bool nearModel=id==4 || (id<4 && weather.z==0.);
-    gl_Position=vec4(q*vec2(1.,view.y)/((nearModel?1.055:.8391)*min(1.,view.y/1.55)),depth-(nearModel?.065:.45),depth);
+    // Reserve the front depth interval for the first-person rig so its pixels reject ocean fragments.
+    float z=nearModel?-.4*depth-.0195:depth-.2925;
+    gl_Position=vec4(q*vec2(1.,view.y)/((nearModel?1.055:.8391)*min(1.,view.y/1.55)),z,depth);
 }

@@ -60,7 +60,9 @@ void voyage_models(const World *w, bool onboard) {
     *instance=(nt_mesh_instance_t){.world_rows={{1,0,0,0},{0,1,0,0},{0,0,1,0}},.color=0xffffffffU};
     const float lever=w->gear<0?.52F:-.2175F*(float)w->gear;
     VoyageDraw pose={0};
-    for(int i=onboard || (w->ashore && w->finale<10)?0:5; i<(onboard?5:7); ++i){
+    static const int foreground[]={4,1,2,3,0};
+    for(int slot=onboard || (w->ashore && w->finale<10)?0:5; slot<(onboard?5:7); ++slot){
+        int i=onboard?foreground[slot]:slot;
         if(onboard && w->ashore && i<3) {continue;}
         if(i==5 && w->director.beast_strength<=0 && (w->finale<2 || w->finale>14)) {continue;}
         int model=i;

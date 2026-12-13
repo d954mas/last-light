@@ -164,14 +164,9 @@ void storm_draw(const World *w) {
     nt_gfx_set_viewport(0,0,width,height);
     nt_gfx_bind_uniform_block(NT_GFX_SLOT_GLOBALS, block, sizeof(block));
     static const char *const names[] = {"Atmosphere", "Ocean", "Spindrift"};
-    for (int i=0; i<4; ++i) {
-        if(i==1) { voyage_models(w,false); }
-        if(i==3 && end==0) {
-            nt_gfx_end_pass();
-            nt_gfx_begin_pass(&(nt_pass_desc_t){.target=targets[SCENE],.load_color=true,.clear_depth=1.0F});
-            nt_gfx_bind_uniform_block(NT_GFX_SLOT_GLOBALS,block,sizeof block);
-            voyage_models(w,true);
-        }
+    for(int i=0;i<4;++i) {
+        if(i==1 && end==0) {voyage_models(w,true);}
+        if(i==2) {voyage_models(w,false);}
         if(i==3) {
             nt_gfx_end_pass();
             nt_gfx_begin_pass(&(nt_pass_desc_t){.target=targets[BRIGHT]});

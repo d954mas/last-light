@@ -28,6 +28,7 @@ vec3 bead(vec2 q,float t,float amount,inout vec2 warp){
     vec3 seed=hash3(id);
     float clock=t*(.39+.43*seed.z)+seed.x;
     vec3 h=hash3(id+floor(clock)*23.7);
+    if(h.z>amount) return vec3(0.);
     float age=fract(clock);
     vec2 d=fract(q)-vec2(.19+.62*h.x,.75-.43*h.y);
     d.y+=age*age*(.13+.43*h.y);
@@ -35,7 +36,8 @@ vec3 bead(vec2 q,float t,float amount,inout vec2 warp){
     d.y*=.74+.23*h.x;
     float size=.034+.096*h.z;
     float r=length(d)/size;
-    float cover=(1.-smoothstep(.75,1.18,r))*smoothstep(0.,.035,age)*(1.-smoothstep(.43,.95,age))*step(h.z,amount);
+    if(r>1.18) return vec3(0.);
+    float cover=(1.-smoothstep(.75,1.18,r))*smoothstep(0.,.035,age)*(1.-smoothstep(.43,.95,age));
     warp+=cover*d/size;
     float edge=smoothstep(.49,.97,r);
     float glint=exp(-23.*dot(d/size-vec2(-.31,.41),d/size-vec2(-.31,.41)));

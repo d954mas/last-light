@@ -54,17 +54,21 @@ void main(){
     float froth=peak+.31*(a.z-.5)+.29*(b.z-.5)+.27*(lace.a-.5);
     float foam=smoothstep(.42,.76,froth)*(.34+.66*threads)
         +smoothstep(.19,.56,froth)*threads*.33+.14*threads*smoothstep(.53,.82,a.b);
-    vec2 axis=vec2(cos(boat.x),-sin(boat.x));
-    vec2 wake=vec2(dot(pos.xz,axis),dot(pos.xz,vec2(-axis.y,axis.x)));
-    float aft=-wake.y*sign(boat.y);
-    float ridge=abs(abs(wake.x)-(.96+max(aft,0.)*.32));
-    float prop=exp(-abs(wake.x)*1.8)*smoothstep(1.3,3.,aft);
-    float trail=(exp(-ridge*2.3)+prop)*smoothstep(-2.,.3,aft)*exp(-abs(aft)*.12);
-    foam+=trail*min(1.,abs(boat.y)*.36)*(.35+.9*threads)*(.28+b.a);
-    vec2 d=p-animal.xz;
-    vec2 dir=vec2(cos(animal.w),-sin(animal.w));
-    vec2 ell=vec2(dot(d,dir)/14.,dot(d,vec2(-dir.y,dir.x))/4.);
-    water*=1.-.77*boat.z*(1.-smoothstep(.52,1.25,length(ell)));
+    if(abs(boat.y)>.001){
+        vec2 axis=vec2(cos(boat.x),-sin(boat.x));
+        vec2 wake=vec2(dot(pos.xz,axis),dot(pos.xz,vec2(-axis.y,axis.x)));
+        float aft=-wake.y*sign(boat.y);
+        float ridge=abs(abs(wake.x)-(.96+max(aft,0.)*.32));
+        float prop=exp(-abs(wake.x)*1.8)*smoothstep(1.3,3.,aft);
+        float trail=(exp(-ridge*2.3)+prop)*smoothstep(-2.,.3,aft)*exp(-abs(aft)*.12);
+        foam+=trail*min(1.,abs(boat.y)*.36)*(.35+.9*threads)*(.28+b.a);
+    }
+    if(boat.z>0.){
+        vec2 d=p-animal.xz;
+        vec2 dir=vec2(cos(animal.w),-sin(animal.w));
+        vec2 ell=vec2(dot(d,dir)/14.,dot(d,vec2(-dir.y,dir.x))/4.);
+        water*=1.-.77*boat.z*(1.-smoothstep(.52,1.25,length(ell)));
+    }
     foam=min(foam,1.)*(1.-.89*smoothstep(62.,225.,r));
     water=mix(water,vec3(.69,.81,.89)*(.65+.50*c.a),foam);
     water+=storm.x*(.06+.5*fres+.32*foam);

@@ -17,14 +17,20 @@ def entries(path):
 
 def run(builder):
     with tempfile.TemporaryDirectory(prefix="music-pack-") as directory:
-        root = Path(directory)
+        game = Path(__file__).resolve().parents[1]
+        studio = next(p for p in game.parents if (p / "external/neotolis-engine").is_dir())
+        root = Path(directory) / game.relative_to(studio)
+        root.mkdir(parents=True)
+        engine = Path("external/neotolis-engine/assets")
+        for folder in ("shaders", "fonts"):
+            shutil.copytree(studio / engine / folder, Path(directory) / engine / folder)
         pack, headers = root / "packs", root / "headers"
         pack.mkdir()
         headers.mkdir()
         (root / "build").mkdir()
         for folder in ("shaders", "sea", "models"):
-            shutil.copytree(Path(__file__).resolve().parents[1] / "assets" / folder, root / "assets" / folder)
-        subprocess.run([str(builder), str(pack), str(headers)], cwd=root, check=True, capture_output=False)
+            shutil.copytree(game / "assets" / folder, root / "assets" / folder)
+        subprocess.run([str(builder), str(pack), str(headers)], cwd=root, check=True, timeout=90)
         assert not (pack / "music.ntpack").exists()
         source = root / "assets/audio/music"
         (source / "quiet place").mkdir(parents=True)
@@ -32,7 +38,7 @@ def run(builder):
         for name, payload in fixtures.items():
             (source / name).write_bytes(payload)
         subprocess.run([str(builder), str(pack), str(headers),
-                        *["assets/audio/music/" + name for name in fixtures]], cwd=root, check=True, capture_output=False)
+                        *["assets/audio/music/" + name for name in fixtures]], cwd=root, check=True, timeout=90)
         core = entries(pack / "game.ntpack")
         music = entries(pack / "music.ntpack")
         assert len(music) == len(fixtures)

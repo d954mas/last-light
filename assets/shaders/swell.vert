@@ -70,5 +70,5 @@ void main(){
     vec2 q=vec2(side,pos.y*cos(view.z)-z*sin(view.z));
     z=z*cos(view.z)+pos.y*sin(view.z);
     q=mat2(cos(view.w),sin(view.w),-sin(view.w),cos(view.w))*q;
-    gl_Position=vec4(q*vec2(1.,view.y)/(.8391*min(1.,view.y/1.55)),z-.45,z);
+    gl_Position=vec4(q*vec2(1.,view.y)/(.8391*min(1.,view.y/1.55)),z-.2925,z);
 }
