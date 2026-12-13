@@ -1,4 +1,9 @@
 cmake_minimum_required(VERSION 3.25)
+# Studio's web host tree only builds the offline packer. Native test trees keep their own flags.
+if(CMAKE_BINARY_DIR MATCHES "/wasm-[^/]+-host$")
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Host packer configuration" FORCE)
+    set(GAME_SEA_COMPRESSION ON CACHE BOOL "Compress web textures" FORCE)
+endif()
 project(game LANGUAGES C)
 
 # A player's machine may have no VC++ Redistributable: the Windows exe carries
