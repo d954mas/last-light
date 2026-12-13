@@ -5,6 +5,7 @@
 #include "renderers/nt_mesh_renderer.h"
 #include "renderers/nt_text_renderer.h"
 #include "window/nt_window.h"
+#include "time/nt_time.h"
 #include "nt_pack_format.h"
 #include <math.h>
 #include <stdio.h>
@@ -102,6 +103,28 @@ static void label(float x,float y,float size,const char *str,uint32_t color) {
         .shadow_dx=.06F,.shadow_dy=-.09F,.shadow_color=0xf0100904U},model,str);
 }
 
+static void show_fps(float height, float scale) {
+    static double start, previous;
+    static unsigned frames;
+    static char text[16];
+    double now = nt_time_now();
+    // Exclude initial loading and gaps from suspended browser tabs.
+    if (previous == 0 || now - previous > 1.0) {
+        start = now;
+        frames = 0;
+        text[0] = '\0';
+    } else {
+        ++frames;
+        if (now - start >= 0.5) {
+            (void)snprintf(text, sizeof text, "%.0f FPS", (double)frames / (now - start));
+            start = now;
+            frames = 0;
+        }
+    }
+    previous = now;
+    if (text[0]) { label(42*scale, height-19*scale, 13*scale, text, 0xe8f1f6f8U); }
+}
+
 void voyage_hud(const World *w) {
     float width=(float)g_nt_window.fb_width, height=(float)g_nt_window.fb_height;
     float s=voyage_ui_scale(width,height,g_nt_window.dpr);
@@ -111,6 +134,7 @@ void voyage_hud(const World *w) {
     u.view_proj[12]=u.view_proj[13]=-1;
     nt_gfx_bind_uniform_block(NT_GFX_SLOT_GLOBALS,&u,sizeof u);
     nt_text_renderer_set_material(ink);
+    show_fps(height,s);
     const uint32_t warm=0xff91d6ffU, white=0xfff1f6f8U;
     char str[128];
     if(w->finale>0) {
