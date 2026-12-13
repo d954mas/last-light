@@ -1,0 +1,42 @@
+{
+  "schema": "ai_studio.game.dependencies.v3",
+  "engine": {
+    "source": "external/neotolis-engine",
+    "version": "c94ace6d",
+    "revision": "c94ace6de9645fea7b076e9554653ea9b4ee5350",
+    "compatibility": "validated by the template build and test suite"
+  },
+  "features": [
+    {
+      "id": "startup-pack",
+      "source": "features/startup-pack",
+      "version": "1.0.0",
+      "compatibility": "required web pack and first playable frame"
+    },
+    {
+      "id": "game-state",
+      "source": "features/game-state",
+      "version": "4.14.2",
+      "compatibility": "validated by the template build and test suite"
+    },
+    {
+      "id": "platform-sdk",
+      "source": "features/platform-sdk",
+      "version": "4.0.2",
+      "compatibility": "web bootstrap and selected target adapter; no gameplay, ads, or native SDK composition is installed"
+    },
+    {
+      "id": "shader-programs",
+      "source": "features/shader-programs",
+      "version": "0.1.0",
+      "compatibility": "Ocean and atmosphere material lifecycle"
+    },
+    {
+      "id": "audio-core",
+      "source": "features/audio-core",
+      "version": "1.6.0",
+      "compatibility": "Web ambience, motor and thunder after browser gesture"
+    }
+  ],
+  "compatibility": "seed for exact game-owned dependency records created from this template; created from templates/template at exact Studio revision 4ea4956276c3d778f343b1c687a481be4ab3e2c2"
+}

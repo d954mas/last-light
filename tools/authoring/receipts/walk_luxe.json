@@ -1,0 +1,60 @@
+{
+  "origin": "authored",
+  "license": "Proprietary, original project artwork",
+  "provenance": "Original Blender geometry and materials, machined marine console, chrome and mahogany helm, brass compass, throttle and speedometer, baked ambient occlusion, no third-party resources.",
+  "recipe": "py -3.12 ai_studio/assets/tools/blender/run_blender.py --cold tmp/last-light-boat/walk_luxe.py",
+  "recipeSha256": "f2328c23bb3f54fd7dd28eae836d8cb031c6f51cae766566d239707276025f5b",
+  "attributes": "Interleaved POSITION, NORMAL, linear COLOR_0 RGB, TEXCOORD_0 (roughness, emission), float32, unsigned 32-bit indices",
+  "files": {
+    "hull.glb": {
+      "sha256": "f483c61bc394e9097f59c00db4a572fccaafa810f7327cb2b0a54d0b9a4a4ad8",
+      "vertices": 94965,
+      "triangles": 63448
+    },
+    "wheel.glb": {
+      "sha256": "94c46dcacaf416513b52ceb68e695601875bd1d8c281725c90f3a26deb198f46",
+      "vertices": 7378,
+      "triangles": 12928,
+      "pivot": [
+        0,
+        1.3,
+        -0.4
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "lever.glb": {
+      "sha256": "1612da6e3bd686c7ddc19877ef7aab876c573bb9ea580ef9d889cb53dcc14233",
+      "vertices": 764,
+      "triangles": 1492,
+      "pivot": [
+        0.445,
+        1.3,
+        -0.59
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "needle.glb": {
+      "sha256": "88dbbd37c590f47eae127f295992a9fc5e0874250c29fdcf58bb3020a2fb0d46",
+      "vertices": 32,
+      "triangles": 24,
+      "pivot": [
+        0.24,
+        1.62,
+        -0.51
+      ],
+      "axis": [
+        0,
+        0.6,
+        0.8
+      ]
+    }
+  }
+}

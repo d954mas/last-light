@@ -1,0 +1,6 @@
+{
+  "schema": "ai_studio.game.v1",
+  "id": "last-light",
+  "title": "The Last Light",
+  "storageNamespace": "last-light"
+}

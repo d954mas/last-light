@@ -1,0 +1,8 @@
+{
+  "file":"spectrum.png",
+  "origin":"authored",
+  "license":"Original project numerical data",
+  "provenance":"Deterministic band-limited wind spectrum. RG contains slopes, BA contains independent wave bands.",
+  "source":"../../tools/sea_spectrum.py",
+  "sha256":"0e16b6a85bad649b801fa358e1546f237cc600e00294aea8a5c8fc364c936c65"
+}

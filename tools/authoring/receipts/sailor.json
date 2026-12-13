@@ -1,0 +1,10 @@
+{
+  "origin": "authored",
+  "license": "Original project asset, no third-party inputs",
+  "author": "The Last Light project",
+  "provenance": "Custom anatomically posed Blender sculpt, voxel-remeshed leather shells with fitted fingers and cuff pieces. Catalog checked for hands/gloves. No third-party mesh incorporated. Wheel used in preview only.",
+  "sha256": "dcbca16f7b05741c4343038b28bb024ee804ef21785bf10307b15e6e693c8b6d",
+  "vertices": 30580,
+  "triangles": 59896,
+  "source": "sailor.py"
+}

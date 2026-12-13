@@ -1,0 +1,21 @@
+{
+  "file": "island.png",
+  "origin": "authored",
+  "author": "The Last Light project",
+  "license": "Original project asset; no third-party inputs",
+  "provenance": "Original mesh, materials and lighting authored in Blender 5.2.3, Cycles transparent render. Storyboard panel 2 used as visual direction only. No catalog content incorporated.",
+  "source": "../../tools/authoring/island_detail.py",
+  "sha256": "10e509cadca5c7f50af1cb14e9f5e5f8a3a578b6e3a7a94b39e79bb1d9d90e7d",
+  "sourceSha256": "52243be4e8ee07226ecd98c6c24a24079d2cf552e4764051c6b29d08ce1ecbc3",
+  "alphaBounds": [
+    103,
+    24,
+    1419,
+    720
+  ],
+  "lampUvTopDown": [
+    0.49943,
+    0.11875
+  ],
+  "waterline": 0.93
+}

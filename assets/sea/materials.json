@@ -1,0 +1,137 @@
+{
+  "origin": "adapted",
+  "license": "CC0-1.0",
+  "sources": [
+    {
+      "name": "wood_planks_grey",
+      "origin": "sourced",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "source": "https://polyhaven.com/a/wood_planks_grey",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "dimensionsMm": [
+        1500,
+        1500.0001192092896
+      ],
+      "channels": [
+        {
+          "channel": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_grey/wood_planks_grey_diff_1k.jpg",
+          "sha256": "d758be23e8fe7bfbd73bc4ab257cfd59406e1835f6557c12a67cd4fdb15de0d8"
+        },
+        {
+          "channel": "Rough",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_grey/wood_planks_grey_rough_1k.jpg",
+          "sha256": "ef640502cec94bd2b6500e252891a778a7a721be16b5536d4efc9fe4d99b12aa"
+        },
+        {
+          "channel": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_grey/wood_planks_grey_nor_gl_1k.jpg",
+          "sha256": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6"
+        }
+      ],
+      "preparation": "1K. Diffuse sRGB and unmodified grayscale surface roughness in linear alpha. Separate OpenGL +Y normal texture sampled as data. No premultiplication. Apply wetness in shader.",
+      "outputs": [
+        {
+          "file": "wood.png",
+          "sha256": "19132bda9992ca2d94f39d462b5d09ede53cf3ee40e1e13c2cfd92730a955ba1"
+        },
+        {
+          "file": "wood_normal.png",
+          "sha256": "a292f19040fccabfd1a37dbad886bba810b1b5aedd0516b195f130816ac7ce3f"
+        }
+      ]
+    },
+    {
+      "name": "rusty_metal_03",
+      "origin": "sourced",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "source": "https://polyhaven.com/a/rusty_metal_03",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "dimensionsMm": [
+        1350.0001430511475,
+        1350.0001430511475
+      ],
+      "channels": [
+        {
+          "channel": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_diff_1k.jpg",
+          "sha256": "6bb9ede80978c6c679cef3babec452157f3638c6a90526db617644e06ba1c068"
+        },
+        {
+          "channel": "Rough",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_rough_1k.jpg",
+          "sha256": "f8c33af71fcd8bf6325517022bd6b703e76550cff5047df4e7a6a662c389c77a"
+        },
+        {
+          "channel": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_nor_gl_1k.jpg",
+          "sha256": "9c9bb22e4e432e8460bcc3157c76b2a3072e7faa64ed8fe4bc213e8f2175c126"
+        }
+      ],
+      "preparation": "1K. Diffuse sRGB and unmodified grayscale surface roughness in linear alpha. Separate OpenGL +Y normal texture sampled as data. No premultiplication. Apply wetness in shader.",
+      "outputs": [
+        {
+          "file": "metal.png",
+          "sha256": "fc898ce3a461774f213f990903322a89f73980cdb13773a87968425647bd7b84"
+        },
+        {
+          "file": "metal_normal.png",
+          "sha256": "1235f7890c87c31a3bddaba202f1e53305623f83b4cd054538123c1339daa7fc"
+        }
+      ]
+    },
+    {
+      "name": "rock_face_04",
+      "origin": "sourced",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "source": "https://polyhaven.com/a/rock_face_04",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "dimensionsMm": [
+        2000,
+        2000
+      ],
+      "channels": [
+        {
+          "channel": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_04/rock_face_04_diff_1k.jpg",
+          "sha256": "c6be671d52946f04a270ba721b0dc5b00a3cd0ad88bd812c205fadcf642b1a75"
+        },
+        {
+          "channel": "Rough",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_04/rock_face_04_rough_1k.jpg",
+          "sha256": "df2fdb24d2ea91740095266c3f9e320229cfcd51fb1af547b98ae319d0d1210f"
+        },
+        {
+          "channel": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_04/rock_face_04_nor_gl_1k.jpg",
+          "sha256": "11bff093f11f837fdb7667a40098d7b9ace0413cd480114c1063c5c48cb6fd47"
+        }
+      ],
+      "preparation": "1K. Diffuse sRGB and unmodified grayscale surface roughness in linear alpha. Separate OpenGL +Y normal texture sampled as data. No premultiplication. Apply wetness in shader.",
+      "outputs": [
+        {
+          "file": "rock.png",
+          "sha256": "46f773162a6f0d55670eb2bd604d2c9f41a9a9ec8af791b756a841a48b4d77df"
+        },
+        {
+          "file": "rock_normal.png",
+          "sha256": "ba680c88ce2fa8e0a455efdd2fdab417ff679d8117d817446f3d68dc3f883e3b"
+        }
+      ]
+    }
+  ],
+  "recipe": "tools/authoring/pack.cjs followed by ffmpeg vstack=inputs=3,scale=768:2304:flags=lanczos in wood, metal, rock order. RGBA diffuse + roughness and RGB24 tangent normals.",
+  "outputs": {
+    "surfaces.png": "0eff7e30b856c7f69292f559ee30db6e57ed6ac780852e1ab1cc343537b5706f",
+    "relief.png": "5e43b771a034d17cc45ef3fcd8bc9ca95b0078cf4f061ebca035b075557cd701"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "wheel.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools\\authoring\\walk_luxe.py",
+    "split": false,
+    "sha256": "94c46dcacaf416513b52ceb68e695601875bd1d8c281725c90f3a26deb198f46"
+  },
+  "lever.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools\\authoring\\walk_luxe.py",
+    "split": false,
+    "sha256": "1612da6e3bd686c7ddc19877ef7aab876c573bb9ea580ef9d889cb53dcc14233"
+  },
+  "needle.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools\\authoring\\walk_luxe.py",
+    "split": false,
+    "sha256": "88dbbd37c590f47eae127f295992a9fc5e0874250c29fdcf58bb3020a2fb0d46"
+  },
+  "hull.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools\\authoring\\walk_luxe.py",
+    "split": true,
+    "sha256": "1b0a69b43cbbd83511aedd43d8994caaa76e1ba208b80211bceba4aa89823ec1"
+  },
+  "sailor.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools\\authoring\\sailor.py",
+    "split": false,
+    "sha256": "dcbca16f7b05741c4343038b28bb024ee804ef21785bf10307b15e6e693c8b6d"
+  },
+  "leviathan.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools\\authoring\\leviathan.py",
+    "split": true,
+    "sha256": "61168e7db1f82e2c3671588b25ef26265f1b5dfd879321a2546aac61a99a85ca"
+  },
+  "island.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools/authoring/island.py",
+    "split": true,
+    "sha256": "5692646f999ba84c01bf35dd66166fbb16dbadae65d9c667cc68b9fd6119bb6b"
+  },
+  "island_far.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools\\authoring\\island_far.py",
+    "split": false,
+    "sha256": "7c0b42a0d868267e68bb01e405271407b8f6fd5e40981cf5dde40bb989484d2b"
+  },
+  "kraken.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools/authoring/fauna.py",
+    "split": false,
+    "sha256": "38042183f1ae5b156a92c3a6db1cc82ecefbd916ee45f21f83594aa9ba7f3643"
+  },
+  "manta.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools/authoring/fauna.py",
+    "split": false,
+    "sha256": "6adb3aaff37ad4658d03a6d75b460f9b61758381440c8497061e6d3ad9bbb852"
+  },
+  "legs.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools/authoring/legs.py",
+    "split": false,
+    "sha256": "5f891b0e9b1c8603f665d389d9a03ad8926c3df795ce49e2c67e3db45d971d4f"
+  },
+  "walker.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools/authoring/walker.py",
+    "split": false,
+    "sha256": "29e6ad0ade654972c130260df3f568648203fab116d12f5b43b8f2d80db87276"
+  },
+  "tendril.glb": {
+    "origin": "authored",
+    "license": "Original project artwork, all rights reserved",
+    "recipe": "tools/authoring/fauna.py",
+    "split": false,
+    "sha256": "43efcd5c94a8d38327472087a4eab57c9ca42735b826a4050de78744b207e4b2"
+  }
+}

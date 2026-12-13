@@ -1,0 +1,31 @@
+{
+  "source": "island_far.py",
+  "origin": "Original Blender authoring for The Last Light, no external assets",
+  "license": "Project-owned original work",
+  "sha256": "7c0b42a0d868267e68bb01e405271407b8f6fd5e40981cf5dde40bb989484d2b",
+  "triangles": 14274,
+  "vertices": 37629,
+  "bounds": [
+    [
+      -31.66276741027832,
+      -4.369863510131836,
+      -22.54969596862793
+    ],
+    [
+      30.768102645874023,
+      37.720001220703125,
+      35.0
+    ]
+  ],
+  "attributes": {
+    "POSITION": 0,
+    "NORMAL": 1,
+    "COLOR_0": 2,
+    "TEXCOORD_0": 3
+  },
+  "texcoord": [
+    "roughness",
+    "emission"
+  ],
+  "export": "Blender 5.2 --background --factory-startup -P island_far.py"
+}

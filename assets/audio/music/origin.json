@@ -1,0 +1,14 @@
+{
+  "origin": "authored",
+  "license": "Original project audio",
+  "provenance": "Original stereo synthesis with NumPy and LAME. No source recordings.",
+  "source": "../../../tools/authoring/sound.py",
+  "sha256": {
+    "gale.mp3": "83fe25c1b6b00ead169a00b52dc8778ea685222343cd1b80f1254437ec58be12",
+    "idle.mp3": "abf269e55cdd23854e4449246d2bf3e041ba1433d3f3589d64be56cf09a523be",
+    "thunder.mp3": "ade1dede6e2ad4381962596cd0c5747c689f57381a890a1c6ea57ea1a3af6777",
+    "call.mp3": "e553b561b131fd9efae0a6cdee20453440ed21496753d21a2d4e400d20de89e4",
+    "step.mp3": "bdb9a7fb77889bfbc2dea43b48309a1058b213f860015651c3c29e8c9368b535",
+    "collapse.mp3": "889ae6c1205c97ae25cf579d71d1487c61b18dc171dacb2466519bdea813c625"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "ai_studio.canvas.project.v1",
+  "id": "the-last-light-last-light-canvas-656c19",
+  "title": "The Last Light [last-light] Canvas",
+  "created": "2026-12-13T08:25:40.299Z",
+  "updated": "2026-12-13T08:25:40.299Z",
+  "history_seq": 0,
+  "groups": [],
+  "elements": [],
+  "tool_runs": [],
+  "ownership": {
+    "kind": "game",
+    "gameId": "last-light"
+  }
+}

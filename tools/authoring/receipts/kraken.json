@@ -1,0 +1,27 @@
+{
+  "origin": "authored",
+  "license": "Original project asset, no third-party assets",
+  "author": "The Last Light project",
+  "provenance": "Original Blender 5.2 geometry, linear skin pigment and optical coefficients generated in fauna.py. No catalog mesh incorporated.",
+  "sha256": "38042183f1ae5b156a92c3a6db1cc82ecefbd916ee45f21f83594aa9ba7f3643",
+  "vertices": 9240,
+  "triangles": 17700,
+  "min": [
+    -10.968035697937012,
+    -3.841852903366089,
+    -3.657099723815918
+  ],
+  "max": [
+    11.498662948608398,
+    11.302474975585938,
+    3.6142494678497314
+  ],
+  "roughness": [
+    0.1553783118724823,
+    0.3100000023841858
+  ],
+  "emission": [
+    0,
+    0.39606142044067383
+  ]
+}

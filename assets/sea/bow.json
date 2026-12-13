@@ -1,0 +1,13 @@
+{
+  "name": "The Last Light \u2014 spherical helm panorama",
+  "origin": "authored",
+  "license": "Proprietary, original project artwork",
+  "provenance": "Original Blender mesh, geometry, materials, props and lighting authored for The Last Light. The project storyboard informed framing and palette. No external models or reference pixels used.",
+  "tool": "Blender 5.2.3 LTS Cycles",
+  "recipe": "py -3.12 ai_studio/assets/tools/blender/run_blender.py --cold games/private/last-light/tools/authoring/panorama.py then ffmpeg -i panorama.png -vf scale=4096:1024:flags=lanczos -pix_fmt rgba bow.png",
+  "recipeSha256": "8f23674480517c9ee11b54a78e536f5a3291db56b0280ad487b47deba04335f2",
+  "file": "bow.png",
+  "format": "4096 x 1024 sRGB straight-alpha RGBA8, equirectangular lower hemisphere",
+  "mapping": "Unit ray relative to boat. From top left u = fract(0.5 + atan2(right, forward)/(2*pi)), v = asin(-up)*2/pi. Discard rays above the horizon. Repeat horizontally, clamp vertically.",
+  "sha256": "f7e8df4aef144b2db8133c9bbfd2f2c7d656f0979d602465a8e75b8f558399fe"
+}

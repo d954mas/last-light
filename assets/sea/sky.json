@@ -1,0 +1,16 @@
+{
+  "file": "sky.png",
+  "name": "Overcast Soil (Pure Sky)",
+  "origin": "sourced",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/overcast_soil_puresky",
+  "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+  },
+  "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/overcast_soil_puresky_4k.hdr",
+  "sourceSha256": "717958e9dfd092fcead82ff4691f3d615088803dd1888bb638ba948669021140",
+  "sha256": "6e983b0a01149367e3453317bc1fccafd52213e2d2f4f2000ddbffa506f8a11a",
+  "preparation": "Top hemisphere of the 4K equirectangular HDRI. Rec. 709 luminance mapped to log2, normalized at percentiles 0.5 and 99.5, exported as RGB8 grayscale. Sample as data, repeat horizontally, clamp vertically. Forward longitude U=0.705."
+}

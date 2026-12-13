@@ -1,0 +1,14 @@
+{
+  "schema": "game_seed.state",
+  "schema_version": 2,
+  "fragment": "game",
+  "version": 1,
+  "string_max": 64,
+  "hooks": {},
+  "reserved": [],
+  "enums": {},
+  "fields": {
+    "foundation_ready": { "type": "bool", "default": true, "devapi_writable": false }
+  },
+  "events": {}
+}

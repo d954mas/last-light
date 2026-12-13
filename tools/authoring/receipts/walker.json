@@ -1,0 +1,10 @@
+{
+  "origin": "authored",
+  "license": "Original project asset, no third-party inputs",
+  "author": "The Last Light project",
+  "provenance": "Custom anatomically posed Blender sculpt, voxel-remeshed leather shells with fitted fingers and cuff pieces. Catalog checked for hands/gloves. No third-party mesh incorporated. Oilskin apparel and glove pipeline adapted from original The Last Light helmsman. No external inputs.",
+  "sha256": "29e6ad0ade654972c130260df3f568648203fab116d12f5b43b8f2d80db87276",
+  "vertices": 29996,
+  "triangles": 58768,
+  "source": "walker.py"
+}

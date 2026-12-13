@@ -1,0 +1,10 @@
+{
+  "origin": "authored",
+  "license": "Original project asset, no third-party inputs",
+  "author": "The Last Light project",
+  "provenance": "Hand-shaped oilskin storm jacket, fitted rain trousers and rubber sea boots in Blender. Catalog checked for boots. No external meshes or textures. Eye origin, forward -Z, ground -1.6 m.",
+  "sha256": "5f891b0e9b1c8603f665d389d9a03ad8926c3df795ce49e2c67e3db45d971d4f",
+  "vertices": 9422,
+  "triangles": 18456,
+  "source": "legs.py"
+}
