@@ -115,35 +115,35 @@ void voyage_hud(const World *w) {
     char str[128];
     if(w->finale>0) {
         if(w->finale>=15) {
-            label(width*.5F,height*.54F,26*s,"ПОСЛЕДНИЙ СИГНАЛ",warm);
-            label(width*.5F,68*s,17*s,w->touch?"[ СНАЧАЛА ]":"[ E ]  СНАЧАЛА",white);
+            label(width*.5F,height*.54F,26*s,"THE LAST SIGNAL",warm);
+            label(width*.5F,68*s,17*s,w->touch?"[ RESTART ]":"[ E ]  RESTART",white);
         }
         return;
     }
     if(w->ashore) {
         if(w->arrived) {
-            label(width*.5F,68*s,18*s,w->touch?"[ ДАТЬ СИГНАЛ ]":"[ E ]  ДАТЬ СИГНАЛ",warm);
+            label(width*.5F,68*s,18*s,w->touch?"[ SEND SIGNAL ]":"[ E ]  SEND SIGNAL",warm);
         } else {
-            label(width*.5F,height-36*s,17*s,w->path<29?"Идите к башне":w->path<=31?"Поверните направо":"Поднимитесь к фонарю",warm);
-            label(width*.5F,39*s,14*s,w->touch?"Слева шаг, справа обзор":"WASD  Шаг    Мышь или стрелки  Обзор",white);
+            label(width*.5F,height-36*s,17*s,w->path<29?"Walk to the tower":w->path<=31?"Turn right":"Climb to the light",warm);
+            label(width*.5F,39*s,14*s,w->touch?"Left: move    Right: look":"WASD  Move    Mouse or arrows  Look",white);
         }
         return;
     }
-    (void)snprintf(str,sizeof str,"До причала  %.0f м", (double)w->distance);
-    label(width*.5F,height-30*s,16*s,w->moored?"Лодка у причала":"Доберитесь до маяка",white);
+    (void)snprintf(str,sizeof str,"Pier  %.0f m", (double)w->distance);
+    label(width*.5F,height-30*s,16*s,w->moored?"Moored at the pier":"Reach the lighthouse",white);
     label(width*.5F,height-55*s,17*s,str,warm);
-    if(w->moored) {label(width*.5F,86*s,18*s,w->touch?"[ ВЫСАДИТЬСЯ ]":"[ E ]  ВЫСАДИТЬСЯ",warm);}
+    if(w->moored) {label(width*.5F,86*s,18*s,w->touch?"[ GO ASHORE ]":"[ E ]  GO ASHORE",warm);}
     else if(w->director.hint) {label(width*.5F,height-86*s,14*s,w->director.hint,white);}
-    const char *gear[]={"НАЗАД","НЕЙТРАЛЬ","ГАЗ  1/4","ГАЗ  2/4","ГАЗ  3/4","ПОЛНЫЙ"};
-    (void)snprintf(str,sizeof str,"%.1f уз", (double)fabsf(w->speed)*1.94384);
+    const char *gear[]={"REVERSE","NEUTRAL","AHEAD  1/4","AHEAD  2/4","AHEAD  3/4","FULL"};
+    (void)snprintf(str,sizeof str,"%.1f kn", (double)fabsf(w->speed)*1.94384);
     label(72*s,56*s,20*s,str,white);
     label(72*s,31*s,14*s,gear[w->gear+1],warm);
     label(width-51*s,146*s,19*s,"[ + ]",warm);
-    label(width-51*s,93*s,14*s,"СТОП",white);
+    label(width-51*s,93*s,14*s,"STOP",white);
     label(width-51*s,39*s,19*s,"[ - ]",warm);
     if(!w->moored && w->elapsed_seconds<9 && width>680*s) {
-        label(width*.5F,25*s,13*s,"W / S  Газ     A / D  Руль     Пробел  Нейтраль",white);
-    } else if(w->touch && !w->moored) {label(72*s,92*s,14*s,"< РУЛЬ >",white);}
+        label(width*.5F,25*s,13*s,"W / S  Throttle    A / D  Steer    Space  Neutral",white);
+    } else if(w->touch && !w->moored) {label(72*s,92*s,14*s,"< STEER >",white);}
 }
 
 void voyage_close(void){

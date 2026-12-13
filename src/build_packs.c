@@ -98,7 +98,7 @@ int main(int argc, char *argv[]) {
     nt_builder_add_shader(ctx, GAME_ENGINE_ASSETS_DIR "/shaders/slug_text.frag", NT_BUILD_SHADER_FRAGMENT);
     nt_builder_rename(ctx, GAME_ENGINE_ASSETS_DIR "/shaders/slug_text.frag", "helm.frag");
     nt_builder_add_font(ctx,GAME_ENGINE_ASSETS_DIR "/fonts/DejaVuSansMono.ttf",&(nt_font_opts_t){
-        .charset=NT_CHARSET_ASCII "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяЁё",
+        .charset=NT_CHARSET_ASCII,
         .resource_name="game/font"});
     nt_tex_opts_t color = nt_tex_opts_defaults();
     color.process = nt_tex_process_data();

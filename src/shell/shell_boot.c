@@ -30,12 +30,22 @@ EM_JS(void, report_pack_failure, (void), {
     window['__showAssetLoadFailure']();
 })
 
+EM_JS(void, report_pack_progress, (uint32_t received, uint32_t total, int loaded), {
+    window['__gamePackProgress'](received, total, loaded);
+})
+
 bool shell_boot_step_pack(void) {
     if (s_boot_state == NT_PACK_STATE_FAILED) { return false; }
     nt_resource_step();
     if (s_boot_state != NT_PACK_STATE_READY) {
         s_boot_state = nt_resource_pack_state(s_boot_pack);
-        if (s_boot_state == NT_PACK_STATE_FAILED) { report_pack_failure(); }
+        if (s_boot_state == NT_PACK_STATE_FAILED) {
+            report_pack_failure();
+        } else {
+            uint32_t received = 0, total = 0;
+            nt_resource_pack_progress(s_boot_pack, &received, &total);
+            report_pack_progress(received, total, s_boot_state == NT_PACK_STATE_LOADED || s_boot_state == NT_PACK_STATE_READY);
+        }
     }
     return s_boot_state == NT_PACK_STATE_READY;
 }

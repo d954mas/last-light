@@ -1,6 +1,6 @@
 # The Last Light
 
-Pilot a small motorboat through a storm, find the pier, climb the lighthouse, and send a signal. The game runs in a WebGL 2 browser using C17, WebAssembly, and Neotolis Engine. The in-game text is in Russian.
+Pilot a small motorboat through a storm, find the pier, climb the lighthouse, and send a signal. The game runs in a WebGL 2 browser using C17, WebAssembly, and Neotolis Engine. The in-game text is in English.
 
 ## Do I need AI Studio?
 
@@ -72,13 +72,13 @@ If the CLI cannot find Studio, check that `../../external/neotolis-engine` exist
 
 | Action | Keyboard and mouse | Touch |
 | --- | --- | --- |
-| Set throttle | W or S to change gear. Hold W to accelerate. Space for neutral. | Tap +, −, or СТОП. |
+| Set throttle | W or S to change gear. Hold W to accelerate. Space for neutral. | Tap +, −, or STOP. |
 | Steer | A or D | Drag horizontally on the left. |
 | Look around | Drag with either mouse button. | Drag on the right. |
-| Disembark | Stop at the south pier and press E. | Tap ВЫСАДИТЬСЯ. |
+| Disembark | Stop at the south pier and press E. | Tap GO ASHORE. |
 | Walk | WASD relative to your view. Turn with the mouse or arrow keys. | Drag on the left to walk and on the right to turn. |
-| Send the signal | Press E on the upper gallery. | Tap ДАТЬ СИГНАЛ. |
-| Restart | Press E after the ending. | Tap СНАЧАЛА. |
+| Send the signal | Press E on the upper gallery. | Tap SEND SIGNAL. |
+| Restart | Press E after the ending. | Tap RESTART. |
 
 Click or press a key to enable sound. The boat holds its throttle setting when you release W or S. Neutral lets it coast. At the first illuminated window, turn right to find the spiral stairs.
 

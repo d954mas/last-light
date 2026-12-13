@@ -107,13 +107,13 @@ static void guide(director_t *d, float dt, float east, float north, float headin
     if (arrived || ashore || d->time >= d->hint_end) { d->hint=NULL; }
     if (arrived || ashore || d->time < d->next_hint) { return; }
     const char *hint=NULL;
-    if (helm && distance<24.0F && fabsf(speed)>1.1F) { hint="Сбавьте ход у причала"; }
+    if (helm && distance<24.0F && fabsf(speed)>1.1F) { hint="Slow down near the pier"; }
     else if (d->off_course>2.2F && distance>10.0F) {
-        hint = sinf(bearing)>0.0F ? "Маяк справа по курсу" : "Маяк слева по курсу";
+        hint = sinf(bearing)>0.0F ? "Lighthouse to your right" : "Lighthouse to your left";
     } else if (d->idle>3.0F && distance>10.0F) {
-        hint = helm ? "Дайте ход вперед" : "Подойдите к штурвалу";
+        hint = helm ? "Throttle up" : "Take the helm";
     } else if (d->roar && fabsf(speed)>.35F) {
-        hint = d->encounters%3U==0 ? "Вода впереди кипит" : (d->side>0.0F ? "Слева что-то движется" : "Справа что-то движется");
+        hint = d->encounters%3U==0 ? "The water churns ahead" : (d->side>0.0F ? "Movement on your left" : "Movement on your right");
     }
     if (hint) {
         d->hint=hint;

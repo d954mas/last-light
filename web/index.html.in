@@ -231,12 +231,7 @@
     var label = document.getElementById('loading-label');
     var percent = document.getElementById('loading-percent');
     var bar = document.getElementById('loading-bar');
-    // `progress` is what the player sees; it eases toward `target`, which is
-    // the last measured value. Loading reports arrive in coarse steps, and a
-    // bar that jumps and then freezes reads as a hung game.
     var progress = 0;
-    var target = 0;
-    var easing = false;
     // Hosts without a frame clock (headless contract checks) still have to be
     // able to run the shell: fall back to a timer, then to a direct call.
     var raf = window.requestAnimationFrame ||
@@ -267,36 +262,32 @@
       lastWhole = whole;
       if (bar) bar.style.width = whole + '%';
       if (percent) percent.textContent = whole + '%';
-      if (label && whole >= 100) label.textContent = 'Finalizing';
-    }
-
-    function ease() {
-      var delta = target - progress;
-      if (delta <= 0.001) {
-        progress = target;
-        easing = false;
-        render();
-        return;
-      }
-      progress += Math.max(delta * 0.16, 0.002);
-      if (progress > target) progress = target;
-      render();
-      raf(ease);
+      if (label && whole >= 100) label.textContent = 'Ready';
     }
 
     window.__platformSdkSetLoadingProgress = function (value) {
       if (hidden) return;
-      target = Math.max(target, clamp(value));
-      if (easing) return;
-      easing = true;
-      raf(ease);
+      progress = Math.max(progress, clamp(value));
+      render();
+    };
+
+    // Both counters measure decoded bytes. A cached pack may skip download events.
+    window.__gamePackProgress = function (received, total, loaded) {
+      if (hidden) return;
+      var sizes = window.__gameAssetBytes;
+      var pack = sizes.pack || total;
+      if (label) {
+        var stage = loaded ? 'Preparing scene' : 'Loading assets';
+        if (label.textContent !== stage) label.textContent = stage;
+      }
+      if (loaded) window.__platformSdkSetLoadingProgress(0.99);
+      else if (pack) window.__platformSdkSetLoadingProgress(Math.min(0.99, (sizes.wasm + received) / (sizes.wasm + pack)));
     };
 
     window.__platformSdkHideLoadingOverlay = function () {
       if (hidden) return;
       hidden = true;
       progress = 1;
-      target = 1;
       render();
       raf(function () {
         raf(function () {
@@ -440,7 +431,7 @@
       release: @GAME_PLATFORM_SDK_RELEASE_JS@,
       runtimeBuildFingerprint: '@GAME_RUNTIME_BUILD_FINGERPRINT@'
     });
-    window.__platformSdkSetLoadingProgress(0.01);
+    render();
   }());
 
   // Filled in by the build with the DECOMPRESSED byte sizes. A CDN that
@@ -461,18 +452,10 @@ window.__platformDiagnostics = installPlatformDiagnostics(window, { storagePrefi
       window.__showRuntimeFatal();
     },
     @GAME_DEVAPI_MODULE_ARGS@
-    // The wasm download is the longest stretch of a cold start. Emscripten's
-    // own fetch reports nothing, so the bar would sit still for seconds; this
-    // takes the stream over only to count bytes into the shell's first band.
     instantiateWasm: function (imports, successCallback) {
-      var BAND_START = 0.02;
-      var BAND_END = 0.40;
-
       function report(received, total) {
-        var ratio = received / total;
-        if (!(ratio > 0)) return;
-        if (ratio > 1) ratio = 1;
-        window.__platformSdkSetLoadingProgress(BAND_START + ratio * (BAND_END - BAND_START));
+        var pack = window.__gameAssetBytes.pack;
+        if (pack && total) window.__platformSdkSetLoadingProgress(received / (total + pack));
       }
 
       // Counting happens inside the body stream so the response stays
@@ -509,7 +492,7 @@ window.__platformDiagnostics = installPlatformDiagnostics(window, { storagePrefi
         if (!response.ok) throw new Error('game.wasm http ' + response.status);
         return instantiate(countBytes(response));
       }).then(function (result) {
-        window.__platformSdkSetLoadingProgress(BAND_END);
+        report(window.__gameAssetBytes.wasm, window.__gameAssetBytes.wasm);
         successCallback(result.instance, result.module);
       }, function (error) {
         window.__platformDiagnostics.report('boot.wasm_failed', error);
@@ -519,11 +502,7 @@ window.__platformDiagnostics = installPlatformDiagnostics(window, { storagePrefi
       return {}; // asynchronous instantiation: exports arrive through successCallback
     },
     onRuntimeInitialized: function () {
-      window.__platformSdkSetLoadingProgress(0.45);
-    },
-    setStatus: function (text) {
-      var label = document.getElementById('loading-label');
-      if (label && text) label.textContent = text;
+      window.__gamePackProgress(0, 0, false);
     }
   };
 </script>
