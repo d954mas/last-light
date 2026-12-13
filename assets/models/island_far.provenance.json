@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/island_far.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/island_far.py",
+    "split": false
+  },
+  "sha256": "7c0b42a0d868267e68bb01e405271407b8f6fd5e40981cf5dde40bb989484d2b",
+  "bytes": 1828044,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

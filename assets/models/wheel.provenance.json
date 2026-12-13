@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/wheel.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/walk_luxe.py",
+    "split": false
+  },
+  "sha256": "94c46dcacaf416513b52ceb68e695601875bd1d8c281725c90f3a26deb198f46",
+  "bytes": 480812,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

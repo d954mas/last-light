@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/hull.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/walk_luxe.py",
+    "split": true
+  },
+  "sha256": "1b0a69b43cbbd83511aedd43d8994caaa76e1ba208b80211bceba4aa89823ec1",
+  "bytes": 4562696,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

@@ -51,7 +51,7 @@ static void walk(World *w, float forward, float right, float dt) {
         }
     }
     float moved=hypotf(w->path-before,w->side-side);
-    w->stride+=fminf(step,moved)*4.15F;
+    w->stride+=fminf(step,moved)*3.36F;
     w->sway=damp(w->sway,clamp(moved/fmaxf(step,.001F),0,1),10,dt);
     float riser=clamp(w->path-31,0,75.39822F)*1.9098593F;
     w->foot_lift=damp(w->foot_lift,(floorf(riser)-riser)*.135F,18,dt);

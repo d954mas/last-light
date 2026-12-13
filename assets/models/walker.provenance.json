@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/walker.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/walker.py",
+    "split": false
+  },
+  "sha256": "29e6ad0ade654972c130260df3f568648203fab116d12f5b43b8f2d80db87276",
+  "bytes": 2025992,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

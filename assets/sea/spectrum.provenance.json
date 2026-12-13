@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/sea/spectrum.png",
+  "origin": "original",
+  "source": {
+    "manifest": "assets/sea/spectrum.json",
+    "original": "../../tools/sea_spectrum.py"
+  },
+  "sha256": "0e16b6a85bad649b801fa358e1546f237cc600e00294aea8a5c8fc364c936c65",
+  "bytes": 728511,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

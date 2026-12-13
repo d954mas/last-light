@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/needle.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/walk_luxe.py",
+    "split": false
+  },
+  "sha256": "88dbbd37c590f47eae127f295992a9fc5e0874250c29fdcf58bb3020a2fb0d46",
+  "bytes": 2712,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

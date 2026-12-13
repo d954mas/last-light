@@ -1,0 +1,41 @@
+{
+  "origin": "adapted",
+  "license": "CC0-1.0",
+  "sources": [
+    {
+      "author": "TinyWorlds",
+      "source": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+      "sha256": {
+        "wood01.ogg": "482d97c5e1e6eb7b239be46f25d093ebebb94cefb56eedb04807b6a5dc68e972",
+        "wood02.ogg": "588bb121bd3db005b4c2a5b55c1cf39b8ec620f820c2123ac1f62748d132dac2",
+        "wood03.ogg": "9b677c284389163f132b94e1323ea713a4c7ac9d5fba849cf7cbf8b53a1627e2",
+        "stone01.ogg": "99b04d784eb6b531777a64fb0e319f104eb7cdd6b625c1fac68f511605930a2c"
+      }
+    },
+    {
+      "author": "rubberduck",
+      "source": "https://opengameart.org/content/100-cc0-sfx-2",
+      "sha256": {
+        "footstep_carpet_1.mp3": "e5fa24adae7dddae1acbe6877646aea46c4ba11f0b9bbbf4e6eaae5ffbf0f852",
+        "footstep_carpet_2.mp3": "d631d9917a741974db0c1845e3fbaa8b9c264f1796391a2dafe631e4f063ff1d",
+        "footstep_carpet_3.mp3": "ca22880d5f13182abeaa8d141791410a81a6b6f907c7243b50a573334864eb8d",
+        "footstep_carpet_4.mp3": "e0c3a73ced28ade109638ecdf9522af06b3724d04a32e967f4bf9038de5bb81e"
+      }
+    }
+  ],
+  "upstream": [
+    "sfx100v2_footstep_02.ogg",
+    "sfx100v2_footstep_01.ogg",
+    "sfx100v2_footstep_wood_03.ogg",
+    "sfx100v2_footstep_wood_04.ogg"
+  ],
+  "provenance": "Pitch, filtering and heel/sole layering in tools/authoring/steps.py. rubberduck files are 24 kHz MP3 conversions.",
+  "sha256": {
+    "step.mp3": "13b6206a8b513228c3e8e2a34d991c4f9ad040c3e621425bfb790e1cf7035ec0",
+    "step1.mp3": "67100d988549c7df262022a9e4b49df0e17e8f48cfcb0e68266aafa8e2628f25",
+    "step2.mp3": "54cd8b0404e4bc218cd1f5329a0788fc5a7d810f1b5e4239df0fd8c11c911f17",
+    "step3.mp3": "1bd2fbe4b253c18cb91caf68238fbe0e7c882ad21d7c6ee4861336ccc1dae01c",
+    "step4.mp3": "d175636e9cb7ce8538112572fbbc1c28cbb2a0931b4f9adec6af150cc06c5d44",
+    "step5.mp3": "1179dd3673c972651908636afffee35cf6effd501861c06c191ec6906481bca3"
+  }
+}

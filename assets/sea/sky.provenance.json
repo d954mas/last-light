@@ -1,0 +1,18 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/sea/sky.png",
+  "origin": "sourced",
+  "source": {
+    "manifest": "assets/sea/sky.json",
+    "original": "https://polyhaven.com/a/overcast_soil_puresky"
+  },
+  "sha256": "6e983b0a01149367e3453317bc1fccafd52213e2d2f4f2000ddbffa506f8a11a",
+  "bytes": 1688637,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "attribution_required": false
+}

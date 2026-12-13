@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/lever.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/walk_luxe.py",
+    "split": false
+  },
+  "sha256": "1612da6e3bd686c7ddc19877ef7aab876c573bb9ea580ef9d889cb53dcc14233",
+  "bytes": 52548,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

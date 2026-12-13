@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/island.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/island.py",
+    "split": true
+  },
+  "sha256": "5692646f999ba84c01bf35dd66166fbb16dbadae65d9c667cc68b9fd6119bb6b",
+  "bytes": 12003748,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

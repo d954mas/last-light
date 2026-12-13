@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/legs.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/legs.py",
+    "split": false
+  },
+  "sha256": "5f891b0e9b1c8603f665d389d9a03ad8926c3df795ce49e2c67e3db45d971d4f",
+  "bytes": 636984,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

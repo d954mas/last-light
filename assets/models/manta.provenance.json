@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/manta.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/fauna.py",
+    "split": false
+  },
+  "sha256": "6adb3aaff37ad4658d03a6d75b460f9b61758381440c8497061e6d3ad9bbb852",
+  "bytes": 471124,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

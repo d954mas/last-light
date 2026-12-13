@@ -1,4 +1,22 @@
 {
   "schema": "ai_studio.game_release_assets.v1",
-  "inputs": []
+  "inputs": [
+    "assets/models/hull.glb",
+    "assets/models/island.glb",
+    "assets/models/island_far.glb",
+    "assets/models/kraken.glb",
+    "assets/models/legs.glb",
+    "assets/models/lever.glb",
+    "assets/models/leviathan.glb",
+    "assets/models/manta.glb",
+    "assets/models/needle.glb",
+    "assets/models/sailor.glb",
+    "assets/models/tendril.glb",
+    "assets/models/walker.glb",
+    "assets/models/wheel.glb",
+    "assets/sea/relief.png",
+    "assets/sea/sky.png",
+    "assets/sea/spectrum.png",
+    "assets/sea/surfaces.png"
+  ]
 }

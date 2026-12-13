@@ -1,25 +1,29 @@
 # The Last Light
 
-Интерактивный этюд шторма на Neotolis Engine для WebGL 2. Камера стоит у штурвала. Борт, вода и горизонт двигаются с разной амплитудой. Вращающийся луч дает ориентир, когда волна закрывает остров.
+Pilot a small motorboat through a storm, find the pier, climb the lighthouse, and send a signal. The game runs in a WebGL 2 browser using C17, WebAssembly, and Neotolis Engine. The in-game text is in Russian.
 
-## Как собрать игру
+## Do I need AI Studio?
 
-Для сборки нужен публичный репозиторий [AI Studio](https://github.com/d954mas/game-67-idle). Из него берутся общие модули, CLI и подмодуль [Neotolis Engine](https://github.com/d954mas/neotolis-engine). Запускать редактор или подключать ИИ не требуется. Модели, текстуры и звук уже подготовлены. Blender не нужен.
+**To build from source, yes.** This repository contains the game. The public [AI Studio repository](https://github.com/d954mas/game-67-idle) provides the build tools, shared features, and the [Neotolis Engine](https://github.com/d954mas/neotolis-engine) submodule. You only need the files on disk. No editor, AI account, or API key is required. The game-ready models, textures, and audio are included, so you can skip Blender.
 
-Готовая веб-сборка работает без Studio. Достаточно раздать файлы из каталога сборки по HTTP и открыть страницу в браузере с WebGL 2. Запуск через `file://` не поддерживается.
+**To play a built copy, no.** Serve the web build over HTTP and open it in a WebGL 2 browser. Opening the HTML file directly via `file://` is unsupported.
 
-### 1. Подготовьте окружение
+## Build from source
 
-Понадобятся Git, Node.js 24, Python 3.12 с поддержкой venv, CMake от 3.25, Ninja и Clang. В Windows установите также Visual Studio Build Tools с компонентами C++ и Windows SDK. Работайте из Developer PowerShell и используйте путь без пробелов. На Ubuntu установите системные зависимости.
+### 1. Install the prerequisites
+
+Use Git, Node.js 24, Python 3.12 with venv, CMake 3.25 or later, Ninja, and Clang. On Windows, install Visual Studio Build Tools with C++ support and the Windows SDK. Use Developer PowerShell and a workspace path without spaces.
+
+On Ubuntu 24.04, install Node.js 24 and the following packages.
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y git cmake ninja-build clang python3.12-venv libwayland-bin libwayland-dev wayland-protocols libxkbcommon-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
 ```
 
-### 2. Клонируйте Studio и игру
+### 2. Clone Studio and the game
 
-Начните в пустом рабочем каталоге. В примере закреплена версия Studio с подмодулем движка из `dependencies.json`.
+Start in an empty working directory. This checkout pins Studio to the version whose engine submodule matches [dependencies.json](dependencies.json). The game directory must sit under `studio/games/`.
 
 ```sh
 git clone https://github.com/d954mas/game-67-idle.git studio
@@ -30,16 +34,20 @@ git clone https://github.com/d954mas/last-light.git games/last-light
 git clone --depth 1 --branch 7.0.0 https://github.com/emscripten-core/emsdk.git .toolchains/emsdk
 ```
 
-В Windows из корня Studio выполните команды в PowerShell.
+### 3. Prepare Python and Emscripten
+
+Run the block for your operating system from the Studio root. Keep the same terminal open for the next step. In a new terminal, set `NT_EMSDK` again using the absolute path to the SDK.
+
+**Windows · Developer PowerShell**
 
 ```powershell
 node ai_studio/dev_environment/python_setup.mjs --base-python (py -3.12 -c "import sys; print(sys.executable)")
-.\.toolchains\emsdk\emsdk.bat install 7.0.0
-.\.toolchains\emsdk\emsdk.bat activate 7.0.0
+.\\.toolchains\\emsdk\\emsdk.bat install 7.0.0
+.\\.toolchains\\emsdk\\emsdk.bat activate 7.0.0
 $env:NT_EMSDK = (Resolve-Path .toolchains/emsdk).Path
 ```
 
-В Ubuntu из корня Studio выполните команды в Bash.
+**Ubuntu · Bash**
 
 ```bash
 node ai_studio/dev_environment/python_setup.mjs --base-python "$(command -v python3.12)"
@@ -48,9 +56,7 @@ node ai_studio/dev_environment/python_setup.mjs --base-python "$(command -v pyth
 export NT_EMSDK="$PWD/.toolchains/emsdk"
 ```
 
-### 3. Соберите и запустите
-
-В том же терминале выполните следующие команды.
+### 4. Build and serve
 
 ```sh
 cd games/last-light
@@ -58,29 +64,38 @@ node tools/build_web.mjs --preset wasm-debug
 node ../../ai_studio/game_tools/serve_web.mjs --preset wasm-debug --port 8147
 ```
 
-Откройте [игру на локальном сервере](http://127.0.0.1:8147/). При первом запуске сборка компилирует упаковщик и сжимает текстуры. В следующих сборках используется кеш.
+Open [localhost on port 8147](http://127.0.0.1:8147/). The first build compiles the native asset packer and compresses the textures. Subsequent builds reuse cached assets. Stop the server with Ctrl+C.
 
-Для быстрой проверки из каталога игры выполните `node tools/game.mjs test`. Полная проверка и сборка архива для itch.io запускаются командой `node tools/game.mjs verify --target itch`. Обе платформы проверяет [GitHub Actions](https://github.com/d954mas/last-light/actions).
+If the CLI cannot find Studio, check that `../../external/neotolis-engine` exists from the game directory. If the folder is empty, run `git submodule update --init --recursive` from the Studio root.
 
-## Управление
+## Controls
 
-- W и S переключают тягу. Удерживайте W для быстрого разгона. Четыре ступени вперед, нейтраль и задний ход. Пробел сбрасывает тягу, лодка движется по инерции.
-- A и D поворачивают штурвал. Для обзора тяните мышь с зажатой левой или правой кнопкой.
-- На сенсорном экране слева тяните в сторону поворота, справа осматривайтесь. Кнопки + и − меняют тягу, СТОП включает нейтраль.
-- Дойдите до южного причала. После остановки нажмите E или коснитесь подсказки. На берегу идите по направлению взгляда с помощью WASD. Перед первым окном поверните направо. Поворачивайте мышью с зажатой кнопкой или стрелками влево и вправо. На телефоне левый палец задает движение, правый вращает камеру.
-- На верхней галерее нажмите E или коснитесь кнопки «Дать сигнал». После финала тем же действием можно начать заново.
-- Щелчок или клавиша разрешает браузеру включить звук.
+| Action | Keyboard and mouse | Touch |
+| --- | --- | --- |
+| Set throttle | W or S to change gear. Hold W to accelerate. Space for neutral. | Tap +, −, or СТОП. |
+| Steer | A or D | Drag horizontally on the left. |
+| Look around | Drag with either mouse button. | Drag on the right. |
+| Disembark | Stop at the south pier and press E. | Tap ВЫСАДИТЬСЯ. |
+| Walk | WASD relative to your view. Turn with the mouse or arrow keys. | Drag on the left to walk and on the right to turn. |
+| Send the signal | Press E on the upper gallery. | Tap ДАТЬ СИГНАЛ. |
+| Restart | Press E after the ending. | Tap СНАЧАЛА. |
 
-## Сцена
+Click or press a key to enable sound. The boat holds its throttle setting when you release W or S. Neutral lets it coast. At the first illuminated window, turn right to find the spiral stairs.
 
-До причала 370 м. На полном ходу по прямой переход занимает около 40 секунд. Директор управляет встречами с левиафаном, скатом и кракеном, грозой и подсказками. На маленькой лодке игрок остается у штурвала. После высадки лодка покачивается у причала. После сигнала камера отъезжает, кракен обвивает башню и утаскивает остров под воду.
+## Tests and packaging
 
-Лодка, руки, существо и остров используют объемные модели. Для дальнего плана острова загружается упрощенный вариант. Кисти закреплены на ободе, а шейдер рассчитывает сгиб локтей по положению плеч и запястий. На берегу у моряка отдельная модель рук для ходьбы. Щупальца в финале следуют за цепочками звеньев постоянной длины. Волны затухают локально у острова. Сцена рендерится при полном разрешении экрана. Для ореолов движок размывает отдельную карту ярких участков. Капли преломляют готовое изображение до вывода интерфейса. Поверхности используют карты Poly Haven под CC0. Происхождение записано в assets/models/origin.json и assets/sea/materials.json. Штурвал, приборная стрелка и рычаг связаны с состоянием лодки. Компас декоративный.
+Run these commands from `games/last-light`.
 
-Графическая часть работает в браузерной сборке. Нативная сборка служит для упаковщика и тестов. Веб-сборка передает хосту Release, включает параллельное кодирование Basis Universal и кеш неизмененных ресурсов в build/sea-cache. Режим WASM задается независимо.
+```sh
+node tools/game.mjs test
+node tools/game.mjs verify --target itch
+```
 
-## Исходники
+The first command runs the core checks. The second runs release verification and builds the itch.io archive. See [GitHub Actions](https://github.com/d954mas/last-light/actions) for Windows and Ubuntu runs.
 
-Рендер находится в src/render/storm.c и assets/shaders. Исходные сцены Blender и синтез звука находятся в tools/authoring. Файл scene.py создает отдельный постановочный эталон Cycles. Океан в игре движок рисует каждый кадр. Генератор числовых полей находится в tools/sea_spectrum.py. Сведения о происхождении и SHA-256 записаны рядом с файлами в assets/sea и assets/audio/music.
+## Where to look in the code
 
-В design/knowledge лежит разбор визуальных итераций. Снимки и записи из tmp локальны и не входят в поставку.
+- [Navigation](src/features/navigation.c) handles throttle, steering, walking, and camera motion. [The director](src/features/director.c) schedules lightning, thunder, and encounters.
+- [Storm rendering](src/render/storm.c) draws the ocean and atmospheric effects. The main scene uses the full framebuffer. A separate smaller buffer holds highlights for bloom. [The shaders](assets/shaders) handle wet materials, the moving lighthouse beam, and refraction through raindrops.
+- [Character and scene rendering](src/render/voyage.c) uses separate hand poses for walking and steering. [The tentacle rig](src/render/tendril.h) preserves segment lengths during the final sequence.
+- [Authoring scripts](tools/authoring) and [model metadata](assets/models/origin.json) document the assets. See [artwork rights](assets/ARTWORK.md), [Poly Haven textures](assets/sea/materials.json), [sky](assets/sea/sky.json), and [footstep credits](assets/audio/music/footsteps.json). The ready-to-play assets are checked in.

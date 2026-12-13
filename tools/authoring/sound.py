@@ -45,10 +45,6 @@ phase=np.cumsum((61+34*np.exp(-((t-1.3)**2)*1.4)+3*np.sin(t*4)+1.3*noise(t,.5,3)
 envelope=np.minimum(1,t*2.3)*np.exp(-.44*t)*np.minimum(1,(5-t)*1.2)
 voice=envelope*(.45*np.sin(phase)+.21*np.sin(phase*2.017)+.11*np.sin(phase*3)+.17*noise(t,35,120))
 save('call',[voice+.12*noise(t,140,500)*envelope for _ in range(2)])
-t=np.arange(int(rate*.44))/rate
-sole=noise(t,48,198)*np.exp(-t*17)*.45+noise(t,210,1760)*np.exp(-t*33)*.21
-sole+=.14*noise(t,820,5100)*np.exp(-((t-.076)/.044)**2)
-save('step',[(1-np.exp(-t*700))*sole for _ in range(2)])
 t=np.arange(rate*7)/rate
 surge=np.exp(-((t-3.2)/1.85)**2)*np.minimum(1,t*3)*np.minimum(1,(7-t)*4)
 save('collapse',[surge*(noise(t,24,79)*.46+noise(t,90,940)*.19+noise(t,1400,5900)*.095) for _ in range(2)])

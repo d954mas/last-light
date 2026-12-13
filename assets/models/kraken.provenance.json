@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/kraken.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/fauna.py",
+    "split": false
+  },
+  "sha256": "38042183f1ae5b156a92c3a6db1cc82ecefbd916ee45f21f83594aa9ba7f3643",
+  "bytes": 513904,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

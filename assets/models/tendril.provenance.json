@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/tendril.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/fauna.py",
+    "split": false
+  },
+  "sha256": "43efcd5c94a8d38327472087a4eab57c9ca42735b826a4050de78744b207e4b2",
+  "bytes": 253328,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

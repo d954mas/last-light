@@ -1,0 +1,17 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/models/sailor.glb",
+  "origin": "original",
+  "source": {
+    "script": "tools/authoring/sailor.py",
+    "split": false
+  },
+  "sha256": "dcbca16f7b05741c4343038b28bb024ee804ef21785bf10307b15e6e693c8b6d",
+  "bytes": 2065220,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "Original project art; game-owned.",
+  "license_file": "assets/ARTWORK.md"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "last_light.asset.v1",
+  "asset": "assets/sea/relief.png",
+  "origin": "sourced",
+  "source": {
+    "manifest": "assets/sea/materials.json",
+    "script": "tools/authoring/pack.cjs"
+  },
+  "sha256": "5e43b771a034d17cc45ef3fcd8bc9ca95b0078cf4f061ebca035b075557cd701",
+  "bytes": 3071381,
+  "redistribution_allowed": true,
+  "commercial_use": true,
+  "modification_allowed": true,
+  "publish": false,
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "attribution_required": false
+}
