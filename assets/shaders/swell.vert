@@ -12,7 +12,7 @@ void wave(vec2 k,float h,float phase,vec2 p){
     normal.xz-=h*k*c;
     peak+=h*length(k)*s;
 }
-void main(){
+highp vec4 swell_position(){
     float x=float(gl_VertexID%257)/128.-1.;
     float z=0.30*exp(float(gl_VertexID/257)*0.039);
     z*=1.+3.5*smoothstep(180.,192.,float(gl_VertexID/257));
@@ -27,7 +27,7 @@ void main(){
         p=cell+jitter-eye.xy;
         side=dot(p,vec2(cs,-sn));
         z=dot(p,vec2(sn,cs));
-        if(z<1.5 || abs(side)>z+2.) { gl_Position=vec4(2.,2.,2.,1.); return; }
+        if(z<1.5 || abs(side)>z+2.) { return vec4(2.,2.,2.,1.); }
         int i=gl_VertexID%6;
         plume=vec2(i==1||i==3||i==4?1.:0.,i==2||i==4||i==5?1.:0.);
     }
@@ -70,12 +70,15 @@ void main(){
     peak=peak*scale+bow*.6+wall*1.25;
     normal.xz*=scale;
     if(mode.x>0.) {
-        if(peak<.21) { gl_Position=vec4(2.,2.,2.,1.); return; }
+        if(peak<.21) { return vec4(2.,2.,2.,1.); }
         side+=(plume.x-.5)*2.3+plume.y*.62*cs;
         pos.y+=plume.y*(.32+peak*.56)-.08;
     }
     vec2 q=vec2(side,pos.y*cos(view.z)-z*sin(view.z));
     z=z*cos(view.z)+pos.y*sin(view.z);
     q=mat2(cos(view.w),sin(view.w),-sin(view.w),cos(view.w))*q;
-    gl_Position=vec4(q*vec2(1.,view.y)/(.8391*min(1.,view.y/1.55)),z-.2925,z);
+    return vec4(q*vec2(1.,view.y)/(.8391*min(1.,view.y/1.55)),z-.2925,z);
+}
+void main(){
+    gl_Position=swell_position();
 }
