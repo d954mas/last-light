@@ -1,0 +1,16 @@
+The Last Light
+Short description
+Pilot a motorboat through a violent storm, climb a lighthouse and send one last signal. Something below is listening.
+
+Release status — Prototype
+Format — HTML5, play in browser
+Build — last-light-en-fps.zip
+Suggested embed — click to play, fullscreen available, 960 × 600
+Language — English in-game text, English store copy
+Suggested tags — atmospheric, first-person, horror, ocean, short, singleplayer, 3d, boats
+Cover — cover-630.jpg, original artwork file cover.png
+Gallery — numbered JPEGs in order
+Trailer — The-Last-Light-30s.mp4, includes the ending
+Page colors — background #06101A, body #10212F, text #E4E9E6, links and buttons #F4BC73
+AI disclosure — Code and project production used AI assistance. The promotional cover was generated with OpenAI ImageGen. The screenshots and trailer show browser gameplay. The trailer uses a new mix of the game audio.
+Source — https://github.com/d954mas/last-light

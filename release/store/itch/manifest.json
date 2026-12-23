@@ -1,0 +1,21 @@
+{
+  "cover": "Original promotional artwork generated with OpenAI ImageGen. Not included in gameplay.",
+  "screenshots": "Browser captures of The Last Light, English build 2551299daa392c8f.",
+  "trailer": "Browser gameplay, edited with FFmpeg. Mix from game audio including CC0 footsteps.",
+  "credits": "https://github.com/d954mas/last-light/blob/master/assets/ARTWORK.md",
+  "sha256": {
+    "01-storm.jpg": "e017495990e97f86bc1530f36a1932c1b929e5f65665af330a41834f97ddb8e7",
+    "02-manta.jpg": "d2b21242738e12e2b39e8098fb52ce6d782a370865381ce295b6a19365d0ea8c",
+    "03-depths.jpg": "0c7a2af55783952eea541f3c5fbae803c7b55913ffa5464d13346cef469fdeff",
+    "04-arrival.jpg": "3f7706d08eb30e019c8fef72228f125d2645ccb58e346f71639bce6fdf4963b1",
+    "05-pier.jpg": "7b534a754a87416ea123650d31ffd815889df7a24334ab58f631c982aa46b4ad",
+    "06-ascent.jpg": "73431652614a8db4cab07f4b2fbd6f345fbd797c6e8b7fcd7127fbd9b7ee15ef",
+    "cover-630.jpg": "9f1385b0dd0a2630545c526c98f9590ec2f4cb9149fd42827d2b7688fb591d8e",
+    "cover.png": "1d3c91c5f0e69269495a218380217da2db1f8b2cf1ebc70c2c860057885ffe4c",
+    "description.html": "9e1052456fc37aa8ddd17f6b9d6f4f6dc5437d05f9199c454af2fbc06620b933",
+    "launch.jpg": "7d20979239fba712ef78205901facd28448bfeabe2ec82ecfed8180b6c11c9d1",
+    "listing.txt": "795e7333e587ca4c1f1430352eb67ef62b02b4a7d47a39f86174812ea350455d",
+    "preview.html": "55092dadedb41fe902678a8261cb31692da1a5c251221b6ccaaa2a0e652b78af",
+    "The-Last-Light-30s.mp4": "164bc8d805304fcdfb59c6334493a3da182f8e4c9cb11304d073cad834aae7bc"
+  }
+}
