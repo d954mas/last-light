@@ -2,8 +2,8 @@
   "schema": "ai_studio.game.dependencies.v3",
   "engine": {
     "source": "external/neotolis-engine",
-    "version": "c94ace6d",
-    "revision": "c94ace6de9645fea7b076e9554653ea9b4ee5350",
+    "version": "6bd9360c",
+    "revision": "6bd9360cc178bc20a8da842daf9c33b2429aff9b",
     "compatibility": "validated by the template build and test suite"
   },
   "features": [
