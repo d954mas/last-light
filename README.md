@@ -28,7 +28,7 @@ Start in an empty working directory. This checkout pins Studio to a version whos
 ```sh
 git clone https://github.com/d954mas/game-67-idle.git studio
 cd studio
-git checkout 06ef11124744f3e27ee98a6aa606c8c578cd4321
+git checkout 5f762684db5586077f46bc856499fcb8e4fed45d
 git submodule update --init --recursive
 git clone https://github.com/d954mas/last-light.git games/last-light
 git clone --depth 1 --branch 7.0.0 https://github.com/emscripten-core/emsdk.git .toolchains/emsdk

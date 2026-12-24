@@ -105,9 +105,7 @@ bool storm_prepare(void) {
         drop_grid();
         drop_targets();
         if(layers[0].id) {nt_postfx_blur_restore_gpu();}
-        nt_resource_invalidate(NT_ASSET_MESH);
-        nt_resource_invalidate(NT_ASSET_TEXTURE);
-        nt_resource_invalidate(NT_ASSET_SHADER_CODE);
+        nt_resource_restore_gpu();
         shader_programs_restore_gpu();
         return false;
     }
