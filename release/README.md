@@ -1,13 +1,10 @@
-# Release scaffold
+# Release
 
-The template keeps game-owned web build, package, verification, and CI tooling
-so a new game can ship after it adds gameplay. The blank foundation itself has
-no release assets.
+`node tools/game.mjs verify --target itch` runs the release tests, builds and
+packages the game and checks the ZIP in a browser. The ZIP lands in
+`release/artifacts/`, which is not tracked; symbols and the manifest next to it
+stay private.
 
-Run `node tools/game.mjs test --template-proof`,
-`node tools/game.mjs playable --target itch`, or
-`node tools/game.mjs verify --target itch --template-proof`.
-
-`verify` builds the selected target, packages it, reopens the ZIP, and checks
-the browser artifact. Use the target's platform feature only when the game
-requires its runtime behavior.
+The itch.io page kit is `store/itch/`: `listing.txt` lists the page settings and
+the order of the images, `manifest.json` records where each file came from and
+its hash.

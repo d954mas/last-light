@@ -12,7 +12,7 @@ Pilot a small motorboat through a storm, find the pier, climb the lighthouse, an
 
 ### 1. Install the prerequisites
 
-Use Git, Node.js 24, Python 3.12 with venv, CMake 3.25 or later, Ninja, and Clang. On Windows, install Visual Studio Build Tools with C++ support and the Windows SDK. Use Developer PowerShell and a workspace path without spaces.
+Use Git, Node.js 24, Python 3.12 with venv, CMake, Ninja, and Clang. On Windows, install Visual Studio Build Tools with C++ support, the Windows SDK, and Python 3.14; step 3 installs the pinned Clang, CMake, and Ninja, and the build stops on other versions. Use Developer PowerShell and a workspace path without spaces.
 
 On Ubuntu 24.04, install Node.js 24 and the following packages.
 
@@ -23,12 +23,12 @@ sudo apt-get install -y git cmake ninja-build clang python3.12-venv libwayland-b
 
 ### 2. Clone Studio and the game
 
-Start in an empty working directory. This checkout pins Studio to the version whose engine submodule matches [dependencies.json](dependencies.json). The game directory must sit under `studio/games/`.
+Start in an empty working directory. This checkout pins Studio to a version whose engine submodule and features match [dependencies.json](dependencies.json). The game directory must sit under `studio/games/`.
 
 ```sh
 git clone https://github.com/d954mas/game-67-idle.git studio
 cd studio
-git checkout 4ea4956276c3d778f343b1c687a481be4ab3e2c2
+git checkout 06ef11124744f3e27ee98a6aa606c8c578cd4321
 git submodule update --init --recursive
 git clone https://github.com/d954mas/last-light.git games/last-light
 git clone --depth 1 --branch 7.0.0 https://github.com/emscripten-core/emsdk.git .toolchains/emsdk
@@ -41,9 +41,10 @@ Run the block for your operating system from the Studio root. Keep the same term
 **Windows · Developer PowerShell**
 
 ```powershell
+py -3.14 external/neotolis-engine/scripts/setup_toolchain.py llvm build
 node ai_studio/dev_environment/python_setup.mjs --base-python (py -3.12 -c "import sys; print(sys.executable)")
-.\\.toolchains\\emsdk\\emsdk.bat install 7.0.0
-.\\.toolchains\\emsdk\\emsdk.bat activate 7.0.0
+.\.toolchains\emsdk\emsdk.bat install 7.0.0
+.\.toolchains\emsdk\emsdk.bat activate 7.0.0
 $env:NT_EMSDK = (Resolve-Path .toolchains/emsdk).Path
 ```
 
@@ -94,6 +95,8 @@ node tools/game.mjs verify --target itch
 The first command runs the core checks. The second runs release verification and builds the itch.io archive. See [GitHub Actions](https://github.com/d954mas/last-light/actions) for Windows and Ubuntu runs.
 
 ## Where to look in the code
+
+Code rules are in [CONVENTIONS.md](CONVENTIONS.md), release steps in [release/README.md](release/README.md).
 
 - [Navigation](src/features/navigation.c) handles throttle, steering, walking, and camera motion. [The director](src/features/director.c) schedules lightning, thunder, and encounters.
 - [Storm rendering](src/render/storm.c) draws the ocean and atmospheric effects. The main scene uses the full framebuffer. A separate smaller buffer holds highlights for bloom. [The shaders](assets/shaders) handle wet materials, the moving lighthouse beam, and refraction through raindrops.
